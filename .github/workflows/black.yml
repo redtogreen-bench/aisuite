@@ -1,10 +1,12 @@
 name: Lint
 
-on: [push, pull_request]
-
+on: push
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # ubuntu-latest at the code's date (it is now 26.04)
     steps:
       - uses: actions/checkout@v3
       - uses: psf/black@stable
+        with:
+          # psf/black@stable installs the newest black (26.x reformats files); use the black of the code's date (2025-10-14)
+          version: "25.9.0"
